@@ -8,6 +8,11 @@ package laberint.model;
  *
  * @author adamelbouchaibi
  */
-public class SecretContainer {
+public class SecretContainer extends SecretElement {
+    
+   public SecretContainer (String name, Item model, Room here){
+       super(name, model, here);
+   }
+    
     
 }
