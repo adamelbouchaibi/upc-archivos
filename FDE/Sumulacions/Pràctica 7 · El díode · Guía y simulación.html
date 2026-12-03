@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pràctica 7 · El díode · Guía y simulación</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#e8edf1;--card:#fff;--ink:#14212e;--mut:#51606e;--acc:#d9672b;--blue:#2f6fb5;--line:#c5ced6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#17212b;--ink:#e4ebf1;--mut:#9aa9b6;--line:#2b3947;--blue:#6ea8e8}}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#17212b;--ink:#e4ebf1;--mut:#9aa9b6;--line:#2b3947;--blue:#6ea8e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px;color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(28px,5vw,46px);font-weight:800}
+h2{font-size:28px;margin-top:1.2em}
+h3{font-size:20px}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:18px;margin:16px 0}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+button,select,input{font:inherit;color:var(--ink)}
+button{background:var(--card);border:2px solid var(--ink);border-radius:5px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:820px){.row{grid-template-columns:1fr}}
+.vis svg,.row>div>svg{width:100%;height:auto;display:block;margin-bottom:10px}
+.sch{color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.sch text{fill:currentColor;stroke:none;font-size:12px}
+.bb text{font-size:8px;fill:#6b6759}
+.bb .lb{font-size:9px;fill:#14212e;font-weight:600;paint-order:stroke;stroke:#ece9de;stroke-width:3px}
+.fut{opacity:.15}.cur{filter:drop-shadow(0 0 3px #ff8a2a)}
+.do{border-left:4px solid var(--acc);padding-left:10px}
+.why{border-left:4px solid var(--blue);padding-left:10px;color:var(--mut)}
+.nav{display:flex;gap:10px;align-items:center;margin-top:12px}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:10px 0}
+.ctl input[type=range]{width:100%}
+.read{font-weight:600;background:var(--bg);padding:8px 10px;border-radius:4px;margin:8px 0}
+.q{display:inline-block;background:var(--acc);color:#fff;padding:1px 10px;border-radius:4px;font-weight:600;margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border:1px solid var(--line);padding:2px 6px;text-align:right}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Pràctica 7. El díode: model de trams lineals</h1>
+<p class="sub">Guía visual paso a paso con simulación · Autor: Adam El Bouchaibi Charrout</p>
+
+<div class="card">
+<h3>Cómo leer la placa de inserción</h3>
+<ul>
+<li>Las 5 posiciones de cada columna (a–e o f–j) están unidas. La línea central separa las dos mitades.</li>
+<li>Los raíles horizontales están unidos a lo largo de toda la placa. Aquí el inferior es la <b>masa</b> (0 V común).</li>
+<li>Los valores de la simulación son los de un modelo ilustrativo; tus medidas reales variarán algo.</li>
+</ul>
+</div>
+
+<div class="tabs">
+<button class="on" data-t="S1">1 · Diodo rectificador</button>
+<button data-t="S2">2 · LEDs</button>
+<button data-t="S3">3 · Rectificación</button>
+<button data-t="S4">4 · Zener</button>
+</div>
+
+<section id="S1">
+<div class="card"><h3>Montaje</h3><div id="b1"></div></div>
+<div class="card"><span class="q">Qüestió 1</span><h3>Gráfica I<sub>D</sub>(V<sub>D</sub>) y valor de Vγ</h3>
+<div class="row"><div>
+<p class="do"><b>Qué hacer:</b> para cada Vi de 5 a −5 V (pasos de 1 V) mide Vi y Vo, calcula VD = Vi − Vo e ID = Vo/1 kΩ y representa ID frente a VD.</p>
+<p class="why"><b>Por qué:</b> Vi = VD + Vo y la misma corriente atraviesa diodo y RL. Vγ es la tensión en la que el diodo empieza a conducir: prolonga la zona casi recta de conducción hasta que corte el eje VD (ID = 0).</p>
+<div class="read" id="v1"></div>
+<div style="overflow-x:auto"><table id="t1"></table></div>
+</div><div><svg id="c1" class="sch" viewBox="0 0 420 300"></svg></div></div></div>
+<div class="card"><span class="q">Qüestió 2</span><h3>Característica de transferencia V<sub>o</sub>(V<sub>i</sub>)</h3>
+<div class="row"><div>
+<p class="why"><b>Justificación:</b> si Vi &lt; Vγ el diodo está en corte (en inversa o con poca tensión directa): no circula corriente, así que Vo = RL·ID = 0. Si Vi &gt; Vγ el diodo conduce y se queda con una caída casi fija Vγ, de modo que Vo = Vi − Vγ (recta de pendiente 1 desplazada Vγ). La línea discontinua es el modelo de trams lineals.</p>
+</div><div><svg id="c2" class="sch" viewBox="0 0 420 300"></svg></div></div></div>
+</section>
+
+<section id="S2" class="hide">
+<div class="card"><h3>Montaje</h3><div id="b2"></div></div>
+<div class="card"><span class="q">Qüestió 3</span><h3>Emisión de luz del LED</h3>
+<div class="row"><div>
+<p class="why"><b>Por qué:</b> un LED es un diodo que emite luz al conducir: en directa, los electrones y huecos se recombinan en la unión y liberan la energía en forma de fotones. Con polaridad inversa no conduce, no hay recombinación y <b>no se ilumina</b>. Su brillo crece con la corriente (aquí 10 mA, es decir 10 V en RL).</p>
+<div class="ctl"><label for="lc">LED</label><select id="lc"><option value="r">Rojo</option><option value="y">Amarillo</option><option value="g">Verde</option></select><span></span>
+<label for="lv">Vi</label><input id="lv" type="range" min="-12" max="15" step="0.1" value="0"><span id="lvv"></span></div>
+<button id="l10">Ajustar a 10 mA</button> <button id="lr">Invertir fuente</button>
+</div><div><svg id="sl" class="sch" viewBox="0 0 240 130"></svg><div class="read" id="ol"></div></div></div></div>
+<div class="card"><span class="q">Qüestió 4</span><h3>Tensiones de codo de los LED</h3>
+<p>Con 10 mA en RL (Vo = 10 V), la tensión de codo es VD = Vi − Vo. Valores del modelo:</p>
+<table id="t4"></table>
+<p class="why"><b>Por qué cambian:</b> la tensión de codo es la energía del fotón dividida por la carga del electrón. Los colores con menos energía (rojo) necesitan menos tensión que los de más energía (verde).</p></div>
+</section>
+
+<section id="S3" class="hide">
+<div class="card"><h3>Montaje</h3><div id="b3"></div></div>
+<div class="card"><span class="q">Qüestió 5</span><h3>Señales en pantalla</h3>
+<div class="row"><div>
+<p><b>Dibuja:</b> CH1 (amarillo) una triangular de ±10 V y CH2 (azul) solo los picos positivos de la triangular, recortados.</p>
+<p class="why"><b>Por qué:</b> en el semiciclo negativo el diodo está en inversa, no pasa corriente y Vo = 0. En el positivo conduce solo cuando Vi supera Vγ, y entonces Vo = Vi − Vγ. Por eso el pico de Vo es unos 0,7 V menor que el de Vi, y Vo está retrasada un poco al empezar a subir. Es un rectificador de media onda.</p>
+<div class="ctl"><label for="td">Tiempo</label><select id="td"><option>0.1</option><option selected>0.2</option><option>0.5</option></select><span>ms/div</span></div>
+<div class="read" id="o5"></div>
+</div><div><svg id="s5" viewBox="0 0 400 320"></svg></div></div></div>
+</section>
+
+<section id="S4" class="hide">
+<div class="card"><h3>Montaje</h3><div id="b4"></div></div>
+<div class="card"><span class="q">Qüestió 6</span><h3>Gráfica I<sub>D</sub>(V<sub>D</sub>): Vγ y Vz</h3>
+<div class="row"><div>
+<p class="why"><b>Por qué:</b> en directa conduce como un diodo normal desde Vγ. En inversa casi no pasa corriente hasta llegar a la tensión Zener Vz, donde la corriente crece mucho con VD casi constante (≈ −Vz).</p>
+<div class="read" id="v6"></div>
+</div><div><svg id="c6" class="sch" viewBox="0 0 420 300"></svg></div></div></div>
+<div class="card"><span class="q">Qüestió 7</span><h3>Función de transferencia V<sub>o</sub>(V<sub>i</sub>)</h3>
+<div class="row"><div>
+<p class="why"><b>Justificación:</b> hay tres tramos. Si Vi &gt; Vγ: conduce en directa y Vo = Vi − Vγ. Si −Vz &lt; Vi &lt; Vγ: corte, no hay corriente y Vo = 0. Si Vi &lt; −Vz: el Zener conduce en ruptura, VD se queda en −Vz y Vo = Vi + Vz (ej.: Vi = −10 V → Vo ≈ −4,9 V).</p>
+</div><div><svg id="c7" class="sch" viewBox="0 0 420 300"></svg></div></div></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const f=(x,n)=>x.toFixed(n).replace('.',',');
+const X=c=>34+c*24,Y={j:56,i:70,h:84,g:98,f:112,e:156,d:170,c:184,b:198,a:212,P:16,Q:30,R:238,G:252};
+
+// ---------- placa ----------
+function base(){
+ let d='',t='';
+ for(let c=1;c<=20;c++){for(const r of 'jihgfedcbaPQRG')d+=`M${X(c)} ${Y[r]}h.1`;t+=`<text x="${X(c)}" y="49" text-anchor="middle">${c}</text>`}
+ for(const r of 'jihgfedcba')t+=`<text x="14" y="${Y[r]+3}">${r}</text>`;
+ return `<rect x="6" y="4" width="528" height="262" rx="8" fill="#ece9de" stroke="#b9b4a2"/><rect x="6" y="130" width="528" height="8" fill="#d8d4c4"/>
+<path d="M16 8H524" stroke="#d33" stroke-width="1.5"/><path d="M16 260H524" stroke="#2f6fb5" stroke-width="1.5"/>
+<path d="${d}" stroke="#55524a" stroke-width="5" stroke-linecap="round"/>${t}`;
+}
+const g=(s,x)=>`<g data-s="${s}">${x}</g>`;
+const wire=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#0007" stroke-width="5" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+const lbl=(x,y,t)=>`<text class="lb" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+const ext=(y,c,t)=>wire(-30,y,X(1),y,c)+`<circle cx="-30" cy="${y}" r="6" fill="${c}"/><text class="lb" x="-52" y="${y-9}">${t}</text>`;
+function res(c1,c2,r,name,cols){
+ const x1=X(c1),x2=X(c2),y=Y[r],bx=x1+12,bw=x2-x1-24;
+ let b=`<path d="M${x1} ${y}H${x2}" stroke="#999" stroke-width="2"/><rect x="${bx}" y="${y-6}" width="${bw}" height="12" rx="5" fill="#d8b98b" stroke="#8a6d3f"/>`;
+ cols.forEach((c,i)=>b+=`<rect x="${bx+bw*(.25+i*.2)}" y="${y-6}" width="5" height="12" fill="${c}"/>`);
+ return b+lbl((x1+x2)/2,y-9,name);
+}
+const LC={r:'#e22',y:'#f2c200',g:'#2cc04a'};
+function dio(c1,c2,r,k,name,led){
+ const x1=X(c1),x2=X(c2),y=Y[r],xm=(x1+x2)/2;
+ let b=`<path d="M${x1} ${y}H${x2}" stroke="#999" stroke-width="2"/>`;
+ if(k=='led')b+=`<circle cx="${xm}" cy="${y}" r="10" fill="${LC[led]}" stroke="#0005"/>`;
+ else b+=`<rect x="${x1+12}" y="${y-6}" width="${x2-x1-24}" height="12" rx="4" fill="${k=='z'?'#d2691e':'#222'}"/><rect x="${x2-22}" y="${y-6}" width="8" height="12" fill="${k=='z'?'#111':'#bbb'}"/>`;
+ return b+lbl(xm,y-10,name)+lbl(x1+6,y+17,'A')+lbl(x2-8,y+17,'K');
+}
+function meter(name,ls){
+ return `<rect x="428" y="20" width="104" height="52" rx="6" fill="#1c2a35"/><text x="480" y="40" style="fill:#fff;font-size:10px" text-anchor="middle">${name}</text>`+
+ ls.map((l,i)=>wire(X(l[0]),Y.j,428,48+i*10,l[1])).join('')+wire(480,72,X(18),Y.G,'#222');
+}
+const brown='#7a4a1d',blk='#111',red='#d33';
+function items(k,nm,gi,ml,src,led){
+ return g(gi[0],ext(Y.f,'#d33',src)+ext(Y.G,'#222',src=='Vi +'?'Vi −':'Gen. masa'))+
+ g(gi[1],dio(4,8,'i',k,nm,led))+
+ g(gi[2],res(8,12,'h','RL 1 kΩ',[brown,blk,red])+wire(X(12),Y.g,X(12),Y.G,'#2a8f3f'))+
+ g(gi[3],meter(ml[0],ml[1]));
+}
+
+// ---------- esquema ----------
+const dot=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.5" fill="currentColor"/>`;
+const T=(x,y,t,a='middle')=>`<text x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+function zig(x,y,L){
+ const p=[[0,0],[L*.15,0]],w=L*.7/6;
+ for(let i=0;i<6;i++)p.push([L*.15+w*(i+.5),i%2?6:-6]);
+ p.push([L*.85,0],[L,0]);
+ return `<polyline points="${p.map(q=>`${x+q[1]},${y+q[0]}`).join(' ')}"/>`;
+}
+const dsym=k=>`<path d="M120 21V49L142 35Z"/><path d="${k=='z'?'M146 17L142 21V49L138 53':'M142 21V49'}"/>`+(k=='led'?`<path d="M128 14l8-8m-3 0h3v3M138 18l8-8m-3 0h3v3"/>`:'');
+function sch(k,gi,src,ml){
+ const s=src=='g'?`<circle cx="40" cy="60" r="20"/><path d="M30 60q5-9 10 0t10 0"/>`+T(40,98,'Gen.'):`<circle cx="40" cy="60" r="20"/>`+T(46,56,'+')+T(10,64,'Vi','start');
+ return `<g stroke="currentColor" fill="none" stroke-width="2">`+
+ g(gi[0],s+`<path d="M40 40V35H120M40 80V105H220"/>`)+
+ g(gi[1],dsym(k)+`<path d="M142 35H220V45"/>`+T(131,72,'VD')+T(84,28,'ID →'))+
+ g(gi[2],zig(220,45,40)+`<path d="M220 85V105"/>`+T(200,69,'RL 1 kΩ','end')+T(232,69,'Vo','start'))+
+ g(gi[3],`<circle cx="270" cy="65" r="12"/>`+T(270,69,ml)+`<path d="M220 45H270V53M270 77V105H220"/>`)+`</g>`;
+}
+
+// ---------- pasos ----------
+function build(id,steps,k,gi,src,ml,nm,led,mm){
+ const el=$('#'+id);let n=0;
+ el.innerHTML=`<div class="row"><div><h3></h3><p class="do"></p><p class="why"></p><div class="nav"><button>Anterior</button><span></span><button>Siguiente</button></div></div><div class="vis"><svg viewBox="0 0 300 120" class="sch">${sch(k,gi,src,mm)}</svg><svg class="bb" viewBox="-56 0 596 270">${base()}${items(k,nm,gi,ml,src=='g'?'Gen. señal':'Vi +',led)}</svg></div></div>`;
+ const [b1,b2]=el.querySelectorAll('button');
+ function up(){
+  const s=steps[n];
+  el.querySelector('h3').innerHTML=`Paso ${n+1}: ${s[0]}`;
+  el.querySelector('.do').innerHTML='<b>Qué hacer:</b> '+s[1];
+  el.querySelector('.why').innerHTML='<b>Por qué:</b> '+s[2];
+  el.querySelector('.nav span').textContent=`${n+1} / ${steps.length}`;
+  el.querySelectorAll('[data-s]').forEach(e=>{const q=+e.dataset.s;e.setAttribute('class',q>n?'fut':q==n?'cur':'')});
+ }
+ b1.onclick=()=>{n=Math.max(0,n-1);up()};
+ b2.onclick=()=>{n=Math.min(steps.length-1,n+1);up()};
+ up();
+}
+const MM=['Multímetro DC',[[8,'#d33']]];
+build('b1',[
+['Fuente Vi','Antes de conectar, pon la fuente a 5 V con limitación de corriente a 50 mA. Vi+ a la columna 4 y Vi− al raíl de masa.','El límite de 50 mA protege diodo y fuente si hay un cortocircuito. La columna 4 une Vi+ con el ánodo del diodo.'],
+['Diodo 1N4007','Ánodo (extremo sin banda) en la columna 4 y cátodo (con banda) en la columna 8.','La corriente solo puede ir del ánodo al cátodo, como indica la flecha del símbolo. Al revés no conduce.'],
+['Resistencia RL = 1 kΩ','RL (marrón-negro-rojo) de la columna 8 a la 12 y un cable de la columna 12 a masa.','RL limita la corriente y permite calcularla: ID = Vo/RL. Con 5 V, ID es como mucho unos 4 mA, muy por debajo de 50 mA.'],
+['Multímetro en DC','Mide Vo entre la columna 8 y masa, y Vi entre la columna 4 y masa. Para los valores negativos invierte los bornes de la fuente.','No se mide VD directamente: Vi = VD + Vo (ley de tensiones de Kirchhoff), así que VD = Vi − Vo. La misma corriente atraviesa diodo y RL, por eso ID = Vo/1 kΩ.']
+],'d',[0,1,2,3],'v',MM,'1N4007','','V');
+build('b2',[
+['LED en lugar del diodo','Cambia solo el diodo por el LED rojo: pata larga (ánodo) en la columna 4 y pata corta (cátodo, lado plano) en la 8.','El LED es un diodo que emite luz. Se polariza igual: el ánodo va hacia el positivo.'],
+['Ajusta 10 mA','Sube Vi hasta que Vo = 10 V en RL (10 mA). La tensión del LED es VD = Vi − Vo. Repite con el LED verde y el amarillo.','Con 10 V en 1 kΩ circulan 10 mA. A esa corriente fija, VD es la tensión de codo de cada LED.'],
+['Invierte la fuente','Intercambia los bornes Vi+ y Vi− y observa el LED.','En inversa no hay corriente y por tanto no hay luz. Los LED soportan poca tensión inversa (típicamente unos 5 V): no la subas.']
+],'led',[-1,0,-1,1],'v',MM,'LED','r','V');
+build('b3',[
+['Generador triangular','Sustituye la fuente por el generador: señal triangular, 10 V de pico, sin offset, 1 kHz. Señal a la columna 4 y masa al raíl.','El generador recorre tensiones positivas y negativas solo, igual que cambiar Vi a mano en la parte 1.'],
+['Dos canales','CH1 en Vi (columna 4) y CH2 en Vo (columna 8), con una sola pinza de masa en el raíl.','Las dos sondas comparten masa, así que ambas medidas están referidas al mismo 0 V: CH1 mide la entrada y CH2 la tensión en RL.']
+],'d',[0,-1,-1,1],'g',['Osciloscopio',[[4,'#e8c21a'],[8,'#4bd0ff']]],'1N4007','','CH');
+build('b4',[
+['Zener BZX79 5V1','Sustituye el 1N4007 por el Zener: la banda negra (cátodo) en la columna 8. Pon Vi entre −10 V y 5 V en pasos de 1 V.','El montaje es el mismo que en la parte 1. En directa se comporta como un diodo normal y en inversa conduce al llegar a Vz = 5,1 V.'],
+['Valores negativos','Para Vi negativo invierte los bornes de la fuente. Con Vi = −10 V, ID debe quedar en torno a 5 mA.','Con VD fijo en −Vz, el resto cae en RL: ID = (10 − 5,1) V / 1 kΩ ≈ 4,9 mA, dentro del límite de 50 mA.']
+],'z',[-1,0,-1,-1],'v',MM,'Zener 5V1','','V');
+
+// ---------- modelos ----------
+const Vt=.02585;
+const MOD={d:{Is:1e-8,n:2},z:{Is:1e-8,n:2,Vz:5.1}};
+const LK={r:1.9,y:2.0,g:2.1};
+for(const c in LK)MOD[c]={Is:.01/Math.exp(LK[c]/(2*Vt)),n:2};
+function cur(m,V){let i=m.Is*(Math.exp(V/(m.n*Vt))-1);if(m.Vz)i-=5e-3*Math.exp((-V-m.Vz)/.04);return i}
+function solve(m,Vi){ // devuelve VD, ID (A), Vo
+ let a=-25,b=3;
+ for(let k=0;k<70;k++){const V=(a+b)/2;if(cur(m,V)+(V-Vi)/1000>0)b=V;else a=V}
+ const V=(a+b)/2;return {Vi,VD:V,Vo:Vi-V,ID:(Vi-V)/1000};
+}
+const sweep=(m,a,b)=>{const r=[];for(let v=a;v>=b;v--)r.push(solve(m,v));return r};
+
+// ---------- gráficas ----------
+function chart(el,pts,o){
+ const W=420,H=300,m=40,sx=x=>m+(x-o.x0)/(o.x1-o.x0)*(W-m-10),sy=y=>H-m-(y-o.y0)/(o.y1-o.y0)*(H-m-10);
+ let s=`<path d="M${sx(0)} 10V${H-m}M${m} ${sy(0)}H${W-10}" stroke="currentColor" fill="none"/>`;
+ for(let x=Math.ceil(o.x0);x<=o.x1;x+=o.dx)s+=`<text x="${sx(x)}" y="${H-m+14}" text-anchor="middle" font-size="10">${x}</text>`;
+ for(let y=Math.ceil(o.y0);y<=o.y1;y+=o.dy)s+=`<text x="${m-4}" y="${sy(y)+3}" text-anchor="end" font-size="10">${y}</text>`;
+ s+=`<path d="M${o.ide.map(p=>sx(p[0])+' '+sy(p[1])).join('L')}" fill="none" stroke="#e8791a" stroke-width="2" stroke-dasharray="5 4"/>`;
+ s+=`<path d="M${pts.map(p=>sx(p[0])+' '+sy(p[1])).join('L')}" fill="none" stroke="#2f6fb5" stroke-width="1.5"/>`;
+ pts.forEach(p=>s+=`<circle cx="${sx(p[0])}" cy="${sy(p[1])}" r="3.5" fill="#2f6fb5"/>`);
+ s+=`<text x="${W-10}" y="${H-m-6}" text-anchor="end">${o.xl}</text><text x="${m+6}" y="18">${o.yl}</text>`;
+ el.innerHTML=s;
+}
+function table(el,rows){
+ el.innerHTML='<tr><th>Vi (V)</th><th>Vo (V)</th><th>VD (V)</th><th>ID (mA)</th></tr>'+rows.map(r=>`<tr><td>${r.Vi}</td><td>${f(r.Vo,2)}</td><td>${f(r.VD,2)}</td><td>${f(r.ID*1000,2)}</td></tr>`).join('');
+}
+const tang=r=>{const a=r.find(x=>x.Vi==5),b=r.find(x=>x.Vi==4);return a.VD-a.ID*(a.VD-b.VD)/(a.ID-b.ID)};
+
+// Q1, Q2
+const R1=sweep(MOD.d,5,-5),vg1=tang(R1);
+table($('#t1'),R1);
+$('#v1').innerHTML=`Vγ ≈ <b>${f(vg1,2)} V</b> (valor típico del silicio: 0,6–0,7 V)`;
+chart($('#c1'),R1.map(r=>[r.VD,r.ID*1000]).reverse(),{x0:-6,x1:1,y0:-1,y1:5,dx:1,dy:1,xl:'VD (V)',yl:'ID (mA)',ide:[[-6,0],[vg1,0],[vg1,5]]});
+chart($('#c2'),R1.map(r=>[r.Vi,r.Vo]).reverse(),{x0:-5,x1:5,y0:-1,y1:5,dx:1,dy:1,xl:'Vi (V)',yl:'Vo (V)',ide:[[-5,0],[vg1,0],[5,5-vg1]]});
+
+// Q3, Q4
+const names={r:'rojo',y:'amarillo',g:'verde'};
+function led(){
+ const c=$('#lc').value,Vi=+$('#lv').value,s=solve(MOD[c],Vi),I=s.ID*1000,b=Math.max(0,Math.min(1,I/10));
+ $('#lvv').textContent=f(Vi,1)+' V';
+ $('#sl').innerHTML=`<circle cx="120" cy="55" r="${26+b*20}" fill="${LC[c]}" opacity="${.35*b}"/><circle cx="120" cy="55" r="26" fill="${LC[c]}" opacity="${.2+.8*b}"/><text x="120" y="108" text-anchor="middle">${b>.02?'Emite luz':'Apagado'}</text>`;
+ $('#ol').innerHTML=`LED ${names[c]}: VD = ${f(s.VD,2)} V · ID = ${f(I,2)} mA · Vo = ${f(s.Vo,2)} V`;
+}
+$('#lc').onchange=led;$('#lv').oninput=led;
+$('#l10').onclick=()=>{$('#lv').value=(LK[$('#lc').value]+10).toFixed(1);led()};
+$('#lr').onclick=()=>{$('#lv').value=-Math.abs($('#lv').value||11.9);led()};
+$('#lv').value=0;led();
+$('#t4').innerHTML='<tr><th>LED</th><th>Vi (V)</th><th>Vo (V)</th><th>VD = codo (V)</th></tr>'+Object.keys(LK).map(c=>{const s=solve(MOD[c],LK[c]+10);return `<tr><td>${names[c]}</td><td>${f(s.Vi,2)}</td><td>${f(s.Vo,2)}</td><td>${f(s.VD,2)}</td></tr>`}).join('');
+
+// Q5
+function scope(){
+ const td=+$('#td').value,T=1,dx=40,dy=40,H=320;
+ let s='<rect width="400" height="320" fill="#0a1a14"/>';
+ for(let i=1;i<10;i++)s+=`<path d="M${i*dx} 0V320" stroke="#1d3a2e"/>`;
+ for(let j=1;j<8;j++)s+=`<path d="M0 ${j*dy}H400" stroke="${j==4?'#3b6a56':'#1d3a2e'}"/>`;
+ let d1='',d2='',pk=0;
+ for(let i=0;i<=400;i++){
+  const p=((i/400*10*td)/T)%1,vi=10*(p<.25?4*p:p<.75?2-4*p:4*p-4),vo=solve(MOD.d,vi).Vo;
+  pk=Math.max(pk,vo);
+  d1+=(i?'L':'M')+i+' '+(160-vi/5*dy).toFixed(1);d2+=(i?'L':'M')+i+' '+(160-vo/5*dy).toFixed(1);
+ }
+ s+=`<path d="${d1}" fill="none" stroke="#e8c21a" stroke-width="2"/><path d="${d2}" fill="none" stroke="#4bd0ff" stroke-width="2"/>`;
+ s+=`<text x="6" y="14" fill="#e8c21a" font-size="11">CH1 Vi · 5 V/div</text><text x="150" y="14" fill="#4bd0ff" font-size="11">CH2 Vo · 5 V/div · ${td} ms/div · 0 V en la línea central</text>`;
+ $('#s5').innerHTML=s;
+ $('#o5').innerHTML=`Pico de Vi = 10 V · pico de Vo ≈ ${f(pk,2)} V (diferencia ≈ ${f(10-pk,2)} V, la caída del diodo)`;
+}
+$('#td').onchange=scope;scope();
+
+// Q6, Q7
+const R6=sweep(MOD.z,5,-10),vg6=tang(R6),vz=-R6.find(r=>r.Vi==-10).VD;
+$('#v6').innerHTML=`Vγ ≈ <b>${f(vg6,2)} V</b> · Vz ≈ <b>${f(vz,2)} V</b> (el BZX79 5V1 indica 5,1 V a 5 mA)`;
+chart($('#c6'),R6.map(r=>[r.VD,r.ID*1000]).reverse(),{x0:-7,x1:1,y0:-6,y1:5,dx:1,dy:1,xl:'VD (V)',yl:'ID (mA)',ide:[[-vz,-6],[-vz,0],[vg6,0],[vg6,5]]});
+chart($('#c7'),R6.map(r=>[r.Vi,r.Vo]).reverse(),{x0:-10,x1:5,y0:-6,y1:5,dx:1,dy:1,xl:'Vi (V)',yl:'Vo (V)',ide:[[-10,-10+vz],[-vz,0],[vg6,0],[5,5-vg6]]});
+
+// ---------- pestañas ----------
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button').forEach(x=>x.className=x==b?'on':'');
+ document.querySelectorAll('section').forEach(s=>s.className=s.id==b.dataset.t?'':'hide');
+});
+</script>
+</body>
+</html>
