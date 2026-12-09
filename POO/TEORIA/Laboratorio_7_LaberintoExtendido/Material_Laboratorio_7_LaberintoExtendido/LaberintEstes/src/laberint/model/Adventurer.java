@@ -88,6 +88,6 @@ public class Adventurer {
     }
     
     public  int useItemOnElement(String itemName, String elementName){
-        return null;
+        return 0 ; //Es para que no me moleste el compilador
     }
 }
