@@ -38,4 +38,8 @@ public class SecretElement {
         return ELEMENT_USED;
     }
     
+    public String getName(){
+        return this.name;
+    }
+    
 }

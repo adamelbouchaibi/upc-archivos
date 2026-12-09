@@ -15,6 +15,7 @@ public class Adventurer {
     public static final int NO_SUCH_EXIT=1;
     public static final int NO_SUCH_ITEM_IN_INVENTORY = 3;
     public static final int NO_SUCH_ITEM_IN_ROOM = 4;
+    public static final int NO_SUCH_ELEMENT_IN_ROOM = 5;
     public static final int OK_ACTION = 0;
     public static final int ELEMENT_USED = 1;
     public static final int WRONG_KEY = 2;
