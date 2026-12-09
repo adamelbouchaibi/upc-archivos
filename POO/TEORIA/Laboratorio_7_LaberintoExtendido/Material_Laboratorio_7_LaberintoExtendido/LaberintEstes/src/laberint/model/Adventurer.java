@@ -16,6 +16,8 @@ public class Adventurer {
     public static final int NO_SUCH_ITEM_IN_INVENTORY = 3;
     public static final int NO_SUCH_ITEM_IN_ROOM = 4;
     public static final int OK_ACTION = 0;
+    public static final int ELEMENT_USED = 1;
+    public static final int WRONG_KEY = 2;
     
     // Mètode constructor
     public Adventurer(String name, Room startLocation){
@@ -83,5 +85,9 @@ public class Adventurer {
             }
         }
         return text;
+    }
+    
+    public  int useItemOnElement(String itemName, String elementName){
+        
     }
 }
