@@ -88,6 +88,6 @@ public class Adventurer {
     }
     
     public  int useItemOnElement(String itemName, String elementName){
-        
+        return null;
     }
 }
