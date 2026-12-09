@@ -11,7 +11,10 @@ public class Room {
     private String description;
     private HashMap<String,Item> items;
     private HashMap<String,Room> exits;
+    private HashMap<String,SecretElement> secrets;
     private String name;
+    
+    public static final boolean SHOW_SECRET_ELEMENTS = false;
     
     //Mètode Constructor
     
@@ -20,6 +23,7 @@ public class Room {
         this.description=description;
         this.items=new HashMap<>();
         this.exits = new HashMap<>();
+        this.secrets = new HashMap<>();
     }
     
     // Altres Mètodes
@@ -47,6 +51,10 @@ public class Room {
         }
         
         return null;
+    }
+    
+    public SecretElement getElement(String elementName){
+        return this.secrets.get(elementName);
     }
     
     
