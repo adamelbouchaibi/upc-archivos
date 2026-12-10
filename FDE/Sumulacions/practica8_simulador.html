@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pràctica 8 · El transistor bipolar · Guia i simulació</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#e8edf1;--card:#fff;--ink:#14212e;--mut:#51606e;--acc:#d9672b;--blue:#2f6fb5;--line:#c5ced6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f161d;--card:#17212b;--ink:#e4ebf1;--mut:#9aa9b6;--line:#2b3947;--blue:#6ea8e8}}
+:root[data-theme="dark"]{--bg:#0f161d;--card:#17212b;--ink:#e4ebf1;--mut:#9aa9b6;--line:#2b3947;--blue:#6ea8e8}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px;color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.15;margin:0 0 .4em}
+h1{font-size:clamp(26px,5vw,42px);font-weight:800}
+h2{font-size:26px;margin-top:1.2em}
+h3{font-size:19px}
+.sub{color:var(--mut);margin:0 0 18px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:6px;padding:18px;margin:16px 0}
+.tabs{display:flex;gap:8px;margin:18px 0;flex-wrap:wrap}
+button,select,input{font:inherit;color:var(--ink)}
+button{background:var(--card);border:2px solid var(--ink);border-radius:5px;padding:6px 14px;cursor:pointer}
+button:hover{background:var(--line)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg)}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px;align-items:start}
+@media(max-width:820px){.row{grid-template-columns:1fr}}
+.vis svg{width:100%;height:auto;display:block;margin-bottom:10px}
+.sch{color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.sch text{fill:currentColor;stroke:none;font-size:11px}
+.bb text{font-size:8px;fill:#6b6759}
+.bb .lb{font-size:9px;fill:#14212e;font-weight:600;paint-order:stroke;stroke:#ece9de;stroke-width:3px}
+.fut{opacity:.15}.cur{filter:drop-shadow(0 0 3px #ff8a2a)}
+.do{border-left:4px solid var(--acc);padding-left:10px}
+.why{border-left:4px solid var(--blue);padding-left:10px;color:var(--mut)}
+.nav{display:flex;gap:10px;align-items:center;margin-top:12px}
+.ctl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin:10px 0}
+.ctl input[type=range]{width:100%}
+.read{font-weight:600;background:var(--bg);padding:8px 10px;border-radius:4px;margin:8px 0}
+.plots{display:flex;gap:10px;flex-wrap:wrap}
+.plots>div{flex:1;min-width:200px}
+ol,ul{padding-left:20px;margin:.4em 0}
+.q{display:inline-block;background:var(--acc);color:#fff;padding:1px 10px;border-radius:4px;font-weight:600;margin-bottom:6px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>Pràctica 8. El transistor bipolar</h1>
+<p class="sub">Guia visual pas a pas amb simulació de la part experimental de laboratori</p>
+
+<div class="card">
+<h3>Com llegir la placa d'insercions (protoboard)</h3>
+<ul>
+<li>Les <b>5 posicions de cada columna</b> (a–e a baix, f–j a dalt) estan unides per dins. Endollar dues potes a la mateixa columna les connecta.</li>
+<li>La <b>línia central</b> separa la meitat de dalt de la de baix: no estan connectades entre si.</li>
+<li>Cada <b>carril horitzontal</b> està unit al llarg de tota la placa. El carril inferior és la massa (0 V) comuna.</li>
+<li>El BC547 es dibuixa amb les seves tres potes (B, C, E) a columnes diferents de la mateixa meitat.</li>
+</ul>
+</div>
+
+<div class="tabs">
+<button class="on" data-t="M1">1 · Característica de sortida</button>
+<button data-t="M2">2 · Senyals d'entrada i sortida</button>
+</div>
+
+<section id="M1">
+<h2>1. Mesura de la característica de sortida</h2>
+<div class="card"><h3>Muntatge</h3><div id="bM1"></div></div>
+
+<div class="card"><span class="q">Qüestió 1</span><h3>VBE, VBB i IB</h3>
+<div class="row"><div>
+<p>Mesureu amb el voltímetre VBE i VBB. Aplicant la llei d'Ohm a RB (ja que per ella circula IB): IB = (VBB − VBE) / RB.</p>
+<p class="why"><b>Per què:</b> tota la caiguda VBB−VBE es produeix a RB, perquè la base només absorbeix el corrent IB. Amb VBB=5V, VBE≈0,65V (unió de silici en directa) i RB=820kΩ, surt un IB molt petit, de l'ordre de pocs µA.</p>
+</div><div>
+<div class="read" id="o1"></div>
+</div></div></div>
+
+<div class="card"><span class="q">Qüestió 2</span><h3>Corba característica IC(VCE) en variar VCC</h3>
+<div class="row"><div>
+<p>Disminuïu VCC d'1 en 1 V des de 12 V fins a 0 V. A cada pas mesureu VCE i calculeu IC=(VCC−VCE)/RC.</p>
+<p class="why"><b>Per què:</b> mentre el transistor és actiu, IC només depèn d'IB (IC=βF·IB) i no de VCC; per això VCE baixa linealment amb VCC (VCE=VCC−IC·RC) fins que arriba a saturació, on IC ja no pot créixer més i és VCE qui es queda gairebé constant.</p>
+</div><div>
+<div class="ctl"><label for="vcc2">VCC</label><input id="vcc2" type="range" min="0" max="12" step="0.5" value="12"><span id="vv2"></span></div>
+<svg viewBox="0 0 260 170" id="p2" class="sch"></svg>
+<div class="read" id="o2"></div>
+</div></div></div>
+
+<div class="card"><span class="q">Qüestió 3</span><h3>Tensió col·lector-emissor en saturació, VCEsat</h3>
+<div class="row"><div>
+<p class="why"><b>Per què:</b> en saturació totes dues unions (base-emissor i base-col·lector) estan polaritzades en directa; VCE queda "enganxada" a un valor petit i gairebé fix, típicament entre 0,1 i 0,3 V, molt per sota de la zona activa.</p>
+</div><div>
+<div class="read" id="o3"></div>
+</div></div></div>
+
+<div class="card"><span class="q">Qüestió 4</span><h3>Guany de corrent βF</h3>
+<div class="row"><div>
+<p>Suposant IB constant, βF = IC/IB a cada pas de VCC.</p>
+<p class="why"><b>Per què:</b> en zona activa βF és pràcticament constant (propietat del transistor): és el valor que cal indicar. En saturació, IC ja no el marca β·IB sinó el circuit extern (VCC i RC), així que el quocient IC/IB deixa de representar el guany real del transistor.</p>
+</div><div>
+<div class="read" id="o4"></div>
+</div></div></div>
+</section>
+
+<section id="M2" class="hide">
+<h2>2. Mesura dels senyals de sortida i entrada</h2>
+<div class="card"><h3>Muntatge</h3><div id="bM2"></div></div>
+
+<div class="card"><span class="q">Qüestió 5</span><h3>Quin és el guany de tensió del circuit?</h3>
+<div class="row"><div>
+<p>Amb el generador apagat, mesureu el punt de treball (VCEQ, ICQ). Activeu el generador (triangular, amplitud mínima, 1kHz) i mesureu les amplituds pic a pic de ΔVS (CH2) i VCE (CH1).</p>
+<p class="why"><b>Per què:</b> la resistència de 22kΩ i la d'entrada del transistor (rπ=β·VT/ICQ) formen un divisor que atenua ΔVS abans d'arribar a la base; un cop allà, el transistor amplifica amb guany −gm·RC (gm=ICQ/VT). El guany total és el producte d'aquests dos factors, i surt negatiu perquè el muntatge és invertidor (emissor comú).</p>
+</div><div>
+<div class="ctl"><label for="amp5">Amplitud ΔVS</label><input id="amp5" type="range" min="0" max="0.4" step="0.01" value="0.05"><span id="va5"></span></div>
+<svg viewBox="0 0 400 150" id="scope5"></svg>
+<div class="plots"><div><svg viewBox="0 0 230 160" id="ll5" class="sch"></svg></div></div>
+<div class="read" id="o5"></div>
+</div></div></div>
+
+<div class="card"><span class="q">Qüestió 6</span><h3>Perquè es retalla un dels pics del senyal amplificat?</h3>
+<div class="row"><div>
+<p class="why"><b>Per què:</b> en augmentar l'amplitud, un dels pics del senyal porta la base cap a un extrem on el transistor deixa la zona activa. Mou el control d'amplitud de la Qüestió 5 i observa a l'oscil·loscopi quin pic s'aplana primer: és el que arriba abans a l'extrem de la recta de càrrega (tall o saturació, segons quin quedi més a prop del punt de treball).</p>
+</div><div>
+<div class="read" id="o6"></div>
+</div></div></div>
+
+<div class="card"><span class="q">Qüestió 7</span><h3>Perquè es retalla el segon pic del senyal amplificat?</h3>
+<div class="row"><div>
+<p class="why"><b>Per què:</b> seguint pujant l'amplitud, l'altre extrem de la recta de càrrega també s'arriba a tocar. Entre els dos retalls, el senyal de sortida passa de ser una triangular neta a una amb els dos pics aplanats: un per tall (IC≈0, VCE≈VCC) i l'altre per saturació (VCE≈VCEsat).</p>
+</div><div>
+<div class="read" id="o7"></div>
+</div></div></div>
+
+<div class="card"><span class="q">Qüestió 8</span><h3>Inversor lògic (VCC=5V, entrada en polsos)</h3>
+<div class="row"><div>
+<p>Canvieu VCC a 5V i substituïu el triangular per un polsos de 0V/5V.</p>
+<p class="why"><b>Per què:</b> una entrada alta (5V) satura el transistor (VCE≈0V, sortida "0" lògic); una entrada baixa (0V) el talla (VCE≈VCC=5V, sortida "1" lògic). Com que l'entrada alta dona sortida baixa i viceversa, el circuit realitza la funció NOT.</p>
+</div><div>
+<button id="pulseBtn">Entrada: 0 V (baix)</button>
+<svg viewBox="0 0 300 140" id="scope8"></svg>
+<div class="read" id="o8"></div>
+</div></div></div>
+</section>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const f=(x,n)=>x.toFixed(n).replace('.',',');
+const X=c=>34+c*24,Y={j:56,i:70,h:84,g:98,f:112,e:156,d:170,c:184,b:198,a:212,P:16,Q:30,R:238,G:252};
+
+function base(){
+ let d='',t='';
+ for(let c=1;c<=20;c++){for(const r of 'jihgfedcbaPQRG')d+=`M${X(c)} ${Y[r]}h.1`;t+=`<text x="${X(c)}" y="49" text-anchor="middle">${c}</text>`}
+ for(const r of 'jihgfedcba')t+=`<text x="14" y="${Y[r]+3}">${r}</text>`;
+ t+=`<text x="14" y="19">+</text><text x="14" y="33">–</text><text x="14" y="241">+</text><text x="14" y="255">–</text>`;
+ return `<rect x="6" y="4" width="528" height="262" rx="8" fill="#ece9de" stroke="#b9b4a2"/><rect x="6" y="130" width="528" height="8" fill="#d8d4c4"/>
+<path d="M16 8H524" stroke="#d33" stroke-width="1.5"/><path d="M16 260H524" stroke="#2f6fb5" stroke-width="1.5"/>
+<path d="${d}" stroke="#55524a" stroke-width="5" stroke-linecap="round"/>${t}`;
+}
+const g=(s,x)=>`<g data-s="${s}">${x}</g>`;
+const wire=(x1,y1,x2,y2,c)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#0007" stroke-width="5" stroke-linecap="round"/><path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="3" stroke-linecap="round"/>`;
+const lbl=(x,y,t)=>`<text class="lb" x="${x}" y="${y}" text-anchor="middle">${t}</text>`;
+const ext=(y,col,c,t)=>wire(-30,y,X(col),y,c)+`<circle cx="-30" cy="${y}" r="6" fill="${c}"/><text class="lb" x="-52" y="${y-9}">${t}</text>`;
+function res(c1,c2,r,name,cols){
+ const x1=X(c1),x2=X(c2),y=Y[r],bx=x1+12,bw=x2-x1-24;
+ let b=`<path d="M${x1} ${y}H${x2}" stroke="#999" stroke-width="2"/><rect x="${bx}" y="${y-6}" width="${bw}" height="12" rx="5" fill="#d8b98b" stroke="#8a6d3f"/>`;
+ cols.forEach((c,i)=>b+=`<rect x="${bx+bw*(.25+i*.2)}" y="${y-6}" width="5" height="12" fill="${c}"/>`);
+ return b+lbl((x1+x2)/2,y-9,name);
+}
+function cap(c1,c2,r,name){
+ const x1=X(c1),x2=X(c2),y=Y[r];
+ return `<path d="M${x1+14} ${y}H${x2}" stroke="#999" stroke-width="2"/><rect x="${x1}" y="${y-9}" width="18" height="18" rx="4" fill="#2457a8"/><rect x="${x1}" y="${y-9}" width="6" height="18" fill="#9db8e6"/><text x="${x2-10}" y="${y-11}" style="font-size:10px">+</text>`+lbl((x1+x2)/2,y+17,name);
+}
+function bjt(cC,cB,cE,r,name){
+ const y=Y[r],xC=X(cC),xB=X(cB),xE=X(cE),left=Math.min(xC,xB,xE),right=Math.max(xC,xB,xE),bx=(left+right)/2,by=y-22;
+ return `<path d="M${xC} ${y}V${by+9}M${xB} ${y}V${by+9}M${xE} ${y}V${by+9}" stroke="#999" stroke-width="2"/>
+  <rect x="${bx-21}" y="${by-10}" width="42" height="19" rx="4" fill="#2b2b2b"/>
+  <text x="${bx}" y="${by+3}" font-size="8" fill="#fff" text-anchor="middle">BC547</text>
+  <text x="${xC}" y="${by-13}" font-size="8" text-anchor="middle">C</text><text x="${xB}" y="${by-13}" font-size="8" text-anchor="middle">B</text><text x="${xE}" y="${by-13}" font-size="8" text-anchor="middle">E</text>`+lbl(bx,y+14,name||'');
+}
+function meter(name,col,yoff){
+ const by=140+(yoff||0)*40,x=X(col),midY=by+24;
+ const path=`M${x} ${Y.i} V${midY} H428`;
+ return `<rect x="428" y="${by}" width="104" height="48" rx="6" fill="#1c2a35"/><text x="480" y="${by+28}" style="fill:#fff;font-size:10px" text-anchor="middle">${name}</text>`+
+ `<path d="${path}" stroke="#0007" stroke-width="5" fill="none" stroke-linecap="round"/><path d="${path}" stroke="#d33" stroke-width="3" fill="none" stroke-linecap="round"/>`+
+ wire(480,by+48,X(18),Y.G,'#222');
+}
+const brown='#7a4a1d',blk='#111',red='#d33',org='#e8791a',yel='#e8c21a';
+
+const stepsM1=[
+['Transistor BC547','Mirant la cara plana del BC547 (lletres cap a tu), d\u2019esquerra a dreta és C-B-E: col·loca\u2019l amb el col·lector a la columna 9, la base a la columna 10 i l\u2019emissor a la columna 11.','L\u2019ordre de potes del BC547 no és simètric: intercanviar C i E fa que el transistor pràcticament no amplifiqui.'],
+['Emissor a massa','Cable des de la columna 11 (emissor) directe al carril inferior de massa.','L\u2019emissor és la referència del muntatge en emissor comú: totes les tensions (VBE, VCE) es mesuren respecte d\u2019ell, per això ha de ser el node de 0 V.'],
+['RB = 820 kΩ i VBB','Cable extern des de la sortida fixa VBB=5V fins a la columna 5; RB (gris-roig-groc) entre la columna 5 i la columna 10 (base).','RB uneix VBB amb la base; com que VBE és gairebé fixa (~0,65V), IB=(VBB−VBE)/RB surt petit i estable, independent de VCC.'],
+['RC = 3,9 kΩ i VCC','Cable extern des de la sortida ajustable VCC fins a la columna 7; RC (taronja-blanc-roig) entre la columna 7 i la columna 9 (col·lector).','RC converteix el corrent de col·lector en una caiguda de tensió: VCE=VCC−IC·RC. VBB i VCC són dues fonts diferents: no comparteixen cap columna ni carril.'],
+['Multímetres','Punta a la columna 5 (VBB), a la columna 10 (VBE respecte massa) i a la columna 9 (VCE respecte massa); totes amb la negra al carril de massa.','Amb l\u2019emissor a massa, mesurar cada columna respecte del carril inferior dona directament VBB, VBE i VCE.']];
+const itemsM1=[
+g(0,bjt(9,10,11,'i','BC547')),
+g(1,wire(X(11),Y.i,X(11),Y.G,'#2a8f3f')),
+g(2,ext(Y.j,5,'#d33','VBB=5V')+res(5,10,'h','RB 820kΩ',[blk,red,yel])),
+g(3,ext(Y.j,7,'#8a5cff','VCC ajust.')+res(7,9,'g','RC 3,9kΩ',[org,'#fff',red])),
+g(4,meter('VBB',5,0)+meter('VBE',10,1)+meter('VCE',9,2))].join('');
+
+const stepsM2=[
+['Recupera el muntatge','Transistor (C-9, B-10, E-11), RB (col5-10), RC (col7-9), VBB (col5) i VCC (col7) com a l\u2019apartat 1 (VCC=12V).','Es parteix del mateix punt de treball en continua per estudiar-hi ara un senyal variable.'],
+['Resistència de 22 kΩ (A-B)','Insereix R entre la columna 1 (punt A) i la columna 3 (punt B), a la fila inferior del mateix bloc (fila f).','Substitueix el curt-circuit de la figura: atenua ΔVS perquè l\u2019amplitud mínima del generador és massa gran per a la base. Sense aquesta R, el senyal saturaria o tallaria el transistor de seguida.'],
+['Condensador Cs = 10 µF','Electrolític, també a la fila f, entre la columna 3 (B) i la columna 10 (base), amb el + cap a la base (la base està a uns 0,7V i el generador a 0V de mitjana).','Cs deixa passar el senyal altern cap a la base però bloqueja la part contínua, així no es mou el punt de treball VBB ni es barreja amb la font. Queda en una fila pròpia, sense tocar RB ni RC.'],
+['Generador ΔVS','Sortida a la columna 1 (A), massa al carril inferior. Mai a la mateixa columna que VCC (7) o VBB (5).','Totes les masses (generador, fonts, oscil·loscopi) han de coincidir en un sol punt comú, però les sortides actives (ΔVS, VBB, VCC) han d\u2019anar cadascuna al seu propi node: barrejar-les curtcircuitaria el generador amb la font.'],
+['Oscil·loscopi','CH1 (sonda vermella) a la columna 9 (col·lector, VCE), CH2 (sonda vermella) a la columna 1 (ΔVS); totes dues masses al carril inferior, disparament sincronitzat amb CH1.','CH1 ha d\u2019anar al col·lector, no a la base: és allà on es veu el senyal ja amplificat i invertit.']];
+const itemsM2=[
+g(0,bjt(9,10,11,'i','BC547')+wire(X(11),Y.i,X(11),Y.G,'#2a8f3f')+ext(Y.j,5,'#d33','VBB=5V')+res(5,10,'h','RB 820kΩ',[blk,red,yel])+ext(Y.j,7,'#8a5cff','VCC=12V')+res(7,9,'g','RC 3,9kΩ',[org,'#fff',red])),
+g(1,res(1,3,'f','R 22kΩ',[red,red,org])),
+g(2,cap(3,10,'f','Cs 10µF')),
+g(3,ext(Y.j,1,'#3dbf8f','Δ Generador')),
+g(4,meter('CH1 VCE',9,0)+meter('CH2 ΔVS',1,1))].join('');
+
+function build(id,steps,bd){
+ const el=$('#'+id);let k=0;
+ el.innerHTML=`<div class="row"><div><h3></h3><p class="do"></p><p class="why"></p><div class="nav"><button>Anterior</button><span></span><button>Següent</button></div></div><div class="vis"><svg class="bb" viewBox="-56 0 596 270">${base()}${bd}</svg></div></div>`;
+ const [b1,b2]=el.querySelectorAll('button');
+ function up(){
+  const s=steps[k];
+  el.querySelector('h3').innerHTML=`Pas ${k+1}: ${s[0]}`;
+  el.querySelector('.do').innerHTML='<b>Què fer:</b> '+s[1];
+  el.querySelector('.why').innerHTML='<b>Per què:</b> '+s[2];
+  el.querySelector('.nav span').textContent=`${k+1} / ${steps.length}`;
+  el.querySelectorAll('[data-s]').forEach(n=>{const q=+n.dataset.s;n.setAttribute('class',q>k?'fut':q==k?'cur':'')});
+ }
+ b1.onclick=()=>{k=Math.max(0,k-1);up()};
+ b2.onclick=()=>{k=Math.min(steps.length-1,k+1);up()};
+ up();
+}
+build('bM1',stepsM1,itemsM1);
+build('bM2',stepsM2,itemsM2);
+
+/* ---- model elèctric ---- */
+const VBB=5,VBE=0.65,RB=820000,RC=3900,beta=200,VCEsat=0.2,VT=0.025;
+const IB=(VBB-VBE)/RB;
+function outPoint(VCC){
+ const ICa=beta*IB,VCEa=VCC-ICa*RC;
+ if(VCEa>VCEsat) return{VCE:VCEa,IC:ICa,region:'activa'};
+ const IC=Math.max(0,(VCC-VCEsat)/RC);
+ return{VCE:VCEsat,IC,region:'saturació'};
+}
+$('#o1').innerHTML=`VBB = ${f(VBB,2)} V · VBE ≈ ${f(VBE,2)} V · IB = (VBB−VBE)/RB = ${f(IB*1e6,2)} µA`;
+
+function ivplot(sel,pts,xr,yr,mk,xl,yl,color){
+ const W=260,H=170,pad=30;
+ const sx=x=>pad+(x-xr[0])/(xr[1]-xr[0])*(W-pad-10);
+ const sy=y=>H-pad-(y-yr[0])/(yr[1]-yr[0])*(H-pad-10);
+ const d=pts.map((p,i)=>(i?'L':'M')+sx(p[0]).toFixed(1)+' '+sy(p[1]).toFixed(1)).join('');
+ $(sel).innerHTML=`<path d="M${pad} ${H-pad}H${W-6}" stroke="currentColor" opacity=".4"/><path d="M${pad} ${H-pad}V6" stroke="currentColor" opacity=".4"/>
+ <path d="${d}" fill="none" stroke="${color}" stroke-width="2.3"/>
+ <circle cx="${sx(mk[0]).toFixed(1)}" cy="${sy(mk[1]).toFixed(1)}" r="4.5" fill="#e8791a"/>
+ <text x="${W-6}" y="${H-pad+14}" text-anchor="end" font-size="10">${xl}</text><text x="${pad-4}" y="12" font-size="10">${yl}</text>`;
+}
+function sweep(fn,Vmin,Vmax,xFn,yFn){const p=[];for(let i=0;i<=60;i++){const v=Vmin+(Vmax-Vmin)*i/60,r=fn(v);p.push([xFn(v,r),yFn(v,r)])}return p}
+
+function q2(){
+ const VCC=+$('#vcc2').value,r=outPoint(VCC);
+ $('#vv2').textContent=f(VCC,1)+' V';
+ ivplot('#p2',sweep(outPoint,0,12,(v,r)=>r.VCE,(v,r)=>r.IC*1000),[0,12],[0,3.5],[r.VCE,r.IC*1000],'VCE (V)','IC (mA)','#2f6fb5');
+ $('#o2').innerHTML=`VCC = ${f(VCC,1)} V · VCE = ${f(r.VCE,2)} V · IC = ${f(r.IC*1000,3)} mA · (${r.region})`;
+ $('#o3').innerHTML= r.region=='saturació' ? `El transistor ja és en saturació: VCE ≈ <b>${f(r.VCE,2)} V</b> (VCEsat).` : `Mou VCC cap a valors petits (per sota d\u2019uns ${f((beta*IB*RC+VCEsat),1)} V) per veure com VCE s\u2019estabilitza al voltant de 0,2 V.`;
+ $('#o4').innerHTML=`βF = IC/IB = ${f(r.IC/IB,0)} (${r.region=='activa'?'valor vàlid com a guany de corrent':'no representa el guany real: IC el fixa el circuit, no β'})`;
+}
+$('#vcc2').oninput=q2;q2();
+
+const gm=outPoint(12).IC/VT, rpi=beta/gm, Rin=(RB*rpi)/(RB+rpi), Rgen=22000;
+const att=Rin/(Rgen+Rin), Av=-gm*RC*att;
+const VCEQ=outPoint(12).VCE, ICQ=outPoint(12).IC;
+
+function vceFor(vs){
+ let vce=VCEQ+Av*vs;
+ if(vce<VCEsat) return VCEsat;
+ if(vce>12) return 12;
+ return vce;
+}
+function scope5(){
+ const A=+$('#amp5').value;
+ $('#va5').textContent=f(A*2,2)+' Vpp';
+ const W=400,H=150,dx=1;
+ let s=`<rect width="${W}" height="${H}" fill="#0a1a14"/>`;
+ for(let i=1;i<16;i++)s+=`<path d="M${i*W/16} 0V${H}" stroke="#1d3a2e"/>`;
+ let dVi='',dVo='';
+ for(let i=0;i<=320;i++){
+  const t=i/320*2,ph=t%1,vs=A*(ph<.5?(4*ph-1):(3-4*ph));
+  const vce=vceFor(vs);
+  const yVi=H/2-vs*(H/2/0.5),yVo=H-((vce)/12)*H*0.9-5;
+  dVi+=(i?'L':'M')+(i*W/320).toFixed(1)+' '+yVi.toFixed(1);
+  dVo+=(i?'L':'M')+(i*W/320).toFixed(1)+' '+yVo.toFixed(1);
+ }
+ s+=`<path d="${dVo}" fill="none" stroke="#3dff9a" stroke-width="2"/><path d="${dVi}" fill="none" stroke="#ff8a2a" stroke-width="2"/>`;
+ s+=`<text x="6" y="14" fill="#3dff9a" font-size="11">CH1 VCE</text><text x="6" y="28" fill="#ff8a2a" font-size="11">CH2 ΔVS</text>`;
+ $('#scope5').innerHTML=s;
+ const vceMin=vceFor(A),vceMax=vceFor(-A);
+ const pts=[[12,0],[VCEsat,(12-VCEsat)/RC*1000]];
+ ivplot('#ll5',pts,[0,12],[0,3.5],[VCEQ,ICQ*1000],'VCE (V)','IC (mA)','#2f6fb5');
+ $('#o5').innerHTML=`VCEQ ≈ ${f(VCEQ,2)} V · ICQ ≈ ${f(ICQ*1000,2)} mA · Guany Av = ΔVCE/ΔVS ≈ <b>${f(Av,1)}</b>`;
+ const clipHi=vceMax>=12-0.02, clipLo=vceMin<=VCEsat+0.02;
+ $('#o6').innerHTML = clipHi? `Amb aquesta amplitud el pic superior ja és pla a VCE≈${f(12,1)}V: el transistor ha arribat al tall (IC≈0).` : 'Augmenta l\u2019amplitud per veure com el primer pic s\u2019aplana.';
+ $('#o7').innerHTML = clipLo? `El segon pic també és pla, ara a VCE≈${f(VCEsat,2)}V: el transistor ha arribat a saturació.` : 'Segueix augmentant l\u2019amplitud per veure el segon retall.';
+}
+$('#amp5').oninput=scope5;scope5();
+
+let pulseHigh=false;
+function scope8(){
+ const VCC8=5,vbe8=pulseHigh?VCC8:0;
+ const r = pulseHigh? {VCE:VCEsat,st:'0 lògic'} : {VCE:VCC8,st:'1 lògic'};
+ $('#pulseBtn').textContent = 'Entrada: '+(pulseHigh?'5 V (alt)':'0 V (baix)');
+ const W=300,H=140,mid=H/2;
+ let s=`<rect width="${W}" height="${H}" fill="#0a1a14"/>`;
+ const inY = pulseHigh? 20:100, outY = pulseHigh? H-20:20;
+ s+=`<path d="M10 100H80V20H290" stroke="#ff8a2a" stroke-width="2" fill="none"/>`.replace('100',pulseHigh?20:100).replace('20H290',pulseHigh?20+'H290':100+'H290');
+ s+=`<path d="M10 ${pulseHigh?20:100}H150V${pulseHigh?100:20}H290" stroke="#ff8a2a" stroke-width="2" fill="none"/>`;
+ s+=`<path d="M10 ${pulseHigh?H-20:20}H150V${pulseHigh?20:H-20}H290" stroke="#3dff9a" stroke-width="2" fill="none"/>`;
+ s+=`<text x="6" y="14" fill="#ff8a2a" font-size="11">Entrada (base)</text><text x="6" y="${H-6}" fill="#3dff9a" font-size="11">Sortida VCE</text>`;
+ $('#scope8').innerHTML=s;
+ $('#o8').innerHTML=`Entrada ${pulseHigh?'alta (5V)':'baixa (0V)'} → VCE ≈ ${f(r.VCE,2)} V → sortida <b>${r.st}</b>.`;
+}
+$('#pulseBtn').onclick=()=>{pulseHigh=!pulseHigh;scope8();};
+scope8();
+
+document.querySelectorAll('.tabs button[data-t]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tabs button[data-t]').forEach(x=>x.className=x==b?'on':'');
+ ['M1','M2'].forEach(id=>$('#'+id).className=id==b.dataset.t?'':'hide');
+});
+</script>
+</body>
+</html>
