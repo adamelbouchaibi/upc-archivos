@@ -9,7 +9,7 @@
  */
 public class TestPlaylist {
     
-    public static final void main(String[] args){
+    public static final void main(String args []){
         Canço c1 = new Canço("Me muevo con dios","Cruzzi", 5);
         Canço c2 = new Canço("El tiempo corre mas que yo","Faenna", 3);
         Canço c3 = new Canço("Jjjj","Hoke", 3);
