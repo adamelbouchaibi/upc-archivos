@@ -35,4 +35,19 @@ public class PlayList {
         return sum;
         
     }
+    
+    public int eliminaPerArtista(String artistaE){
+        
+        Iterator<Canço> it = Llista.iterator();
+        int contador = 0;
+        while(it.hasNext()){
+            Canço aComparar = it.next();
+            if(aComparar.getArtista().equals(artistaE)){
+                contador++;
+                Llista.remove(aComparar);
+            }
+            
+        }
+        return contador;
+    }
 }
