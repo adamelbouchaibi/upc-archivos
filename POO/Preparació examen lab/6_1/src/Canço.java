@@ -35,8 +35,8 @@ public class Canço {
         this.titol=titol;
     }
     
-    public void setArtista(String titol){
-        this.titol=titol;
+    public void setArtista(String artista){
+        this.titol=artista;
     }
     
     public void setDurada(int durada){
