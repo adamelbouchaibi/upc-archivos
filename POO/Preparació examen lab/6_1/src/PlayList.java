@@ -44,7 +44,7 @@ public class PlayList {
             Canço aComparar = it.next();
             if(aComparar.getArtista().equals(artistaE)){
                 contador++;
-                Llista.remove(aComparar);
+                it.remove();
             }
             
         }
