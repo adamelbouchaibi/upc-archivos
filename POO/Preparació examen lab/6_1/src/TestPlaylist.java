@@ -25,6 +25,8 @@ public class TestPlaylist {
         a.afegeixCanço(c5);
         
         System.out.println(a.duradaTotal());
+        System.out.println(a.eliminaPerArtista("Cruzzi"));
+        
     }
     
 }
