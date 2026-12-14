@@ -9,11 +9,11 @@
  */
 public class Convidat extends Usuari {
     
-    public boolean iniciaSesio(){
+    public boolean iniciaSessio(){
         return true;
     }
     
-    public boolean teOferta(int dProducte){
+    public boolean teOfertaProducte(int dProducte){
         return false;
     }
     
