@@ -7,6 +7,14 @@
  *
  * @author adamelbouchaibi
  */
-public class Convidat {
+public class Convidat extends Usuari {
+    
+    public boolean iniciaSesio(){
+        return true;
+    }
+    
+    public boolean teOferta(int dProducte){
+        return false;
+    }
     
 }

@@ -7,6 +7,6 @@
  *
  * @author adamelbouchaibi
  */
-public class Registrar {
+public class Registrat {
     
 }
