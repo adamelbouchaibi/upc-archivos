@@ -7,6 +7,15 @@
  *
  * @author adamelbouchaibi
  */
-public class Novetat {
+public class Novetat extends Pelicula{
+
+    public Novetat(String titol, String llistaActors, int duracio, String idioma) {
+        super(titol, llistaActors, duracio, idioma);
+    }
+    
+    @Override
+    public String toString(){
+        return "NOVETAT \n" + super.toString();
+    }
     
 }
