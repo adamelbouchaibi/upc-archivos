@@ -35,10 +35,6 @@ public class Registrat extends Usuari{
         return false;
     }
 
-    @Override
-    public boolean teOfertaProducte(int idProducte) {
-        return false;
-    }
 
    
 }
