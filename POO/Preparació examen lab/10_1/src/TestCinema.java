@@ -17,6 +17,11 @@ public class TestCinema {
         reposicio1 = new Novetat("reposico1","llista 3",14,"CAT");
         
         Cinema cinema = new Cinema("AL","N",8813);
+        cinema.afegeixPelicula(novetat1);
+        cinema.afegeixPelicula(novetat2);
+        cinema.afegeixPelicula(reposicio1);
+        
+        cinema.llistaCartellera();
         
         
     }
