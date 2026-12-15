@@ -10,6 +10,13 @@
 public class testCinema {
     
     public static void main (String[] args ){
+        Pelicula novetat1, novetat2, reposicio1;
+        
+        novetat1 = new Novetat("novetat1","llista 1",10,"CAT");
+        novetat2 = new Novetat("novetat2","llista 2",11,"EN");
+        reposicio1 = new Novetat("reposico1","llista 3",14,"CAT");
+        
+        System.out.println(novetat1.getPreu())
         
     }
     
