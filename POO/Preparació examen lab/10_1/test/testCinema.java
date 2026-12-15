@@ -9,7 +9,7 @@
  */
 public class testCinema {
     
-    public static void main (String[] args){
+    public static void main(String[] args){
         Pelicula novetat1, novetat2, reposicio1;
         
         novetat1 = new Novetat("novetat1","llista 1",10,"CAT");
