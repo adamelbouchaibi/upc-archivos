@@ -16,7 +16,7 @@ public class testCinema {
         novetat2 = new Novetat("novetat2","llista 2",11,"EN");
         reposicio1 = new Novetat("reposico1","llista 3",14,"CAT");
         
-        System.out.println(novetat1.getPreu());
+        
         
     }
     
