@@ -7,6 +7,30 @@
  *
  * @author adamelbouchaibi
  */
-public class Pelicula {
+public abstract class Pelicula {
+    protected String titol;
+    protected String llistaActors;
+    protected int duracio;
+    protected String idioma;
+
+    public Pelicula(String titol, String llistaActors, int duracio, String idioma) {
+        this.titol = titol;
+        this.llistaActors = llistaActors;
+        this.duracio = duracio;
+        this.idioma = idioma;
+    }
+    
+    @Override
+    public String toString(){
+        StringBuilder sb = new StringBuilder();
+        sb.append("Títol: ").append(this.titol).append("\n");
+        sb.append("Llista d'actors: ").append(this.llistaActors).append("\n");
+        sb.append("Duració: ").append(this.duracio).append("\n");
+        sb.append("Idioma: ").append(this.duracio).append("\n");
+        
+        return sb.toString();
+    }
+    
+    
     
 }
