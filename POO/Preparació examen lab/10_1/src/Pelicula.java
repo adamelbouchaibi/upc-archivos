@@ -34,6 +34,10 @@ public abstract class Pelicula {
     public double getPreu(){
         return 9.0;
     }
+
+    public String getTitol() {
+        return titol;
+    }
     
     
     

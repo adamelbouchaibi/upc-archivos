@@ -20,4 +20,9 @@ public class Reposicio extends Pelicula{
         return "REPOSICIO \n"+super.toString();
     }
     
+    public double getPreu(){
+        if(this.deTemporada) return 6.0;
+        return 3.0;
+    }
+    
 }
