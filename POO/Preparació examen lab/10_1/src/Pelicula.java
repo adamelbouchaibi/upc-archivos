@@ -31,6 +31,10 @@ public abstract class Pelicula {
         return sb.toString();
     }
     
+    public double getPreu(){
+        return 9.0;
+    }
+    
     
     
 }

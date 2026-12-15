@@ -7,6 +7,17 @@
  *
  * @author adamelbouchaibi
  */
-public class Reposicio {
+public class Reposicio extends Pelicula{
+    
+    private boolean deTemporada;
+
+    public Reposicio(boolean deTemporada, String titol, String llistaActors, int duracio, String idioma) {
+        super(titol, llistaActors, duracio, idioma);
+        this.deTemporada = deTemporada;
+    }
+    
+    public String toString(){
+        return "REPOSICIO \n"+super.toString();
+    }
     
 }
