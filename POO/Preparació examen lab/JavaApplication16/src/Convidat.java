@@ -17,8 +17,5 @@ public class Convidat extends Usuari {
         return true;
     }
     
-    public boolean teOfertaProducte(int dProducte){
-        return false;
-    }
     
 }

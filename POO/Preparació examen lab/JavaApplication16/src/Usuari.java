@@ -12,7 +12,9 @@ public abstract class Usuari{
     private int sessioID;
     
     public abstract boolean iniciaSessio();
-    public abstract boolean teOfertaProducte(int idProducte);
+    public boolean teOfertaProducte(int idProducte){
+        return false;
+    }
 
     public Usuari(int sessioID) {
         this.sessioID = sessioID;
