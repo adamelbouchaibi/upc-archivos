@@ -39,5 +39,9 @@ public class Assignatura implements Comparable{
         }
     }
 
+    public int getCodi() {
+        return codi;
+    }
+
   
 }
