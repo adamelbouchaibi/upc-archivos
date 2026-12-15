@@ -16,7 +16,8 @@ public class Registrat extends Usuari{
     private String email;
     private String password;
 
-    public Registrat(String nom, String email, String password) {
+    public Registrat(int sessioID, String nom, String email, String password) {
+        super(sessioID);
         this.nom = nom;
         this.email = email;
         this.password = password;
