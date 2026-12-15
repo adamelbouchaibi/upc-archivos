@@ -26,7 +26,7 @@ public abstract class Pelicula {
         sb.append("Títol: ").append(this.titol).append("\n");
         sb.append("Llista d'actors: ").append(this.llistaActors).append("\n");
         sb.append("Duració: ").append(this.duracio).append("\n");
-        sb.append("Idioma: ").append(this.duracio).append("\n");
+        sb.append("Idioma: ").append(this.idioma).append("\n");
         
         return sb.toString();
     }
