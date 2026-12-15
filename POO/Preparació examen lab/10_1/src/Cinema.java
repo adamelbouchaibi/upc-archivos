@@ -18,6 +18,16 @@ public class Cinema {
     //Suposant que els títols són unics utilitzarem un HashMap;
     
     private HashMap<String,Pelicula> cartellera; //Clau: titol
+
+    public Cinema(String nom, String direccio, int telefon) {
+        this.nom = nom;
+        this.direccio = direccio;
+        this.telefon = telefon;
+        
+        this.cartellera = new HashMap<>();
+    }
+    
+    
     
     public void afegeixPelicula(Pelicula p){
         this.cartellera.put(p.getTitol(), p);
