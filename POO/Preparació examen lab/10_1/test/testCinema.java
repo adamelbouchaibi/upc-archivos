@@ -9,4 +9,8 @@
  */
 public class testCinema {
     
+    public static void main (String[] args ){
+        
+    }
+    
 }
