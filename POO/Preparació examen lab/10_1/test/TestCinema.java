@@ -7,7 +7,7 @@
  *
  * @author adamelbouchaibi
  */
-public class testCinema {
+public class TestCinema {
     
     public static void main(String[] args){
         Pelicula novetat1, novetat2, reposicio1;
