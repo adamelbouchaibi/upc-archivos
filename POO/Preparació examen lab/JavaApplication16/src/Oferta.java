@@ -8,5 +8,7 @@
  * @author adamelbouchaibi
  */
 public class Oferta {
+    private int descompte;
+    private Producte producte;
     
 }

@@ -8,5 +8,5 @@
  * @author adamelbouchaibi
  */
 public class Producte {
-    
+    private int idProducte;
 }

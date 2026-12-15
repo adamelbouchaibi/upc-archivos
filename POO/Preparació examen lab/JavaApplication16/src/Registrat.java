@@ -16,6 +16,12 @@ public class Registrat extends Usuari{
     private String email;
     private String password;
 
+    public Registrat(String nom, String email, String password) {
+        this.nom = nom;
+        this.email = email;
+        this.password = password;
+    }
+
  
     @Override
     public boolean iniciaSessio() {

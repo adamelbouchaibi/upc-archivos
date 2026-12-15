@@ -8,6 +8,10 @@
  * @author adamelbouchaibi
  */
 public class Convidat extends Usuari {
+
+    public Convidat(int sessioID) {
+        super(sessioID);
+    }
     
     public boolean iniciaSessio(){
         return true;

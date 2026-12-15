@@ -7,10 +7,17 @@
  *
  * @author adamelbouchaibi
  */
-public abstract class Usuari {
+public abstract class Usuari{
     
     private int sessioID;
     
     public abstract boolean iniciaSessio();
     public abstract boolean teOfertaProducte(int idProducte);
+
+    public Usuari(int sessioID) {
+        this.sessioID = sessioID;
+    }
+    
+    
+    
 }
