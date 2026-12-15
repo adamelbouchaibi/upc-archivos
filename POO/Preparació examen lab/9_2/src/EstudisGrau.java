@@ -14,7 +14,7 @@ public class EstudisGrau {
 
     public EstudisGrau(String titulacio) {
         this.titulacio = titulacio;
-        this.plaEstudis = new HashMap<>()
+        this.plaEstudis = new HashMap<>();
     }
     
 }
