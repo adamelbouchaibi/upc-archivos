@@ -16,8 +16,8 @@ public class Premium extends Registrat{
     
     private HashMap<Integer,Oferta> ofertes;
 
-    public Premium(String nom, String email, String password) {
-        super(nom, email, password);
+    public Premium(int sessioID,String nom, String email, String password) {
+        super(sessioID,nom, email, password);
         this.ofertes= new HashMap<>();
     }
     
