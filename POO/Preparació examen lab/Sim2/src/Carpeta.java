@@ -7,6 +7,6 @@
  *
  * @author adamelbouchaibi
  */
-public class Carpeta {
+public class Carpeta extends ElementoFS{
     
 }

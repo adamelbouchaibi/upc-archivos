@@ -7,6 +7,6 @@
  *
  * @author adamelbouchaibi
  */
-public class Archivo {
+public class Archivo extends ElementoFS{
     
 }
