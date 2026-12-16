@@ -7,6 +7,6 @@
  *
  * @author adamelbouchaibi
  */
-public class NewClass {
+public class Vehiculo {
     
 }
