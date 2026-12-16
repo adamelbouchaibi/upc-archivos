@@ -8,5 +8,5 @@
  * @author adamelbouchaibi
  */
 public interface Reversible {
-    
+    public bolean 
 }
