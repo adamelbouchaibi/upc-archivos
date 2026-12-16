@@ -8,5 +8,7 @@
  * @author adamelbouchaibi
  */
 public interface Revisable {
-    public bolean 
+    public boolean necesitaRevision();
+    public void pasarRevision();
+    public double getCosteRevision();
 }
