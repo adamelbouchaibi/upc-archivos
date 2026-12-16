@@ -28,5 +28,15 @@ public class CocheElectrico extends Vehiculo{
     public boolean necesitaRevision(){
         return (this.kmTotales-this.kmUltimaRevision)>=15000 || (this.bateria.getCiclosCarga()>=50);
     }
-   
+    
+    public void pasarRevision(){
+       this.kmUltimaRevision=this.kmTotales; 
+    }
+    
+   @Override
+    public double getCosteRevision(){
+        return 120.0 + bateria.getCapacidadKwh()*0.5;
+    }
+    
+
 }
