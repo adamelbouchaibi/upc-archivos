@@ -11,10 +11,10 @@ public class Bateria {
     private double capacidadKwh;
     private int nivelCarga, ciclosCarga;
 
-    public Bateria(double capacidadKwh, int nivelCarga, int ciclosCarga) {
+    public Bateria(double capacidadKwh) {
         this.capacidadKwh = capacidadKwh;
-        this.nivelCarga = nivelCarga;
-        this.ciclosCarga = ciclosCarga;
+        this.nivelCarga = 100;
+        this.ciclosCarga = 0;
     }
 
     public double getCapacidadKwh() {

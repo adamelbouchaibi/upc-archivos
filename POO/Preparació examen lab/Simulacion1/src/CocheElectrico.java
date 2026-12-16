@@ -7,6 +7,26 @@
  *
  * @author adamelbouchaibi
  */
-public class CocheElectrico {
+public class CocheElectrico extends Vehiculo{
+   private int plazas;
+   private Bateria bateria;
+
+    public CocheElectrico(String matricula, String marca, int plazas, int capacidadKwh) {
+        super(matricula, marca);
+        this.plazas = plazas;
+        this.bateria = new Bateria(capacidadKwh);
+    }
     
+    public double calcularTrifa(int dias){
+        double factura = dias * PRECIO_BASE_DIA;
+        if(this.plazas>5) return factura + 10*dias;
+        return factura;
+    }
+    
+  
+   @Override
+    public boolean necesitaRevision(){
+        return (this.kmTotales-this.kmUltimaRevision)>=15000 || (this.bateria.getCiclosCarga()>=50);
+    }
+   
 }
