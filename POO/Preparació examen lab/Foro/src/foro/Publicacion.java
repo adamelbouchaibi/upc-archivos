@@ -39,15 +39,19 @@ public abstract class Publicacion implements Comparable<Publicacion> {
 
     @Override
     public int compareTo(Publicacion otra) {
-        if(this.calcularPuntuacion()>otra.calcularPuntuacion()){
+        if(this.calcularPuntuacion()!=otra.calcularPuntuacion()){
             return (int)(this.calcularPuntuacion()-otra.calcularPuntuacion());
+        } else {
+            return this.titulo.compareTo(otra.titulo);
         }
-        return 0;
+        
     }
 
     @Override
     public String toString() {
         // TODO: Implementar -> "[ID] Titulo - por @nick (karma: X) | Likes: Y | Puntuacion: Z"
+        
+        
         return null;
     }
 }
