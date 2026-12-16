@@ -8,38 +8,40 @@ public abstract class Publicacion implements Comparable<Publicacion> {
     protected int likes;
 
     public Publicacion(String id, String titulo, Autor autor) {
-        // TODO: Implementar (likes empieza a 0)
+        this.id = id;
+        this.titulo = titulo;
+        this.autor = autor;
+        this.likes = 0;
     }
 
     public String getId() {
-        // TODO: Implementar
-        return null;
+        return id;
     }
 
     public String getTitulo() {
-        // TODO: Implementar
-        return null;
+        return titulo;
     }
 
     public Autor getAutor() {
-        // TODO: Implementar
-        return null;
+        return autor;
     }
 
     public int getLikes() {
-        // TODO: Implementar
-        return 0;
+        return likes;
     }
 
     public void agregarLike() {
-        // TODO: Implementar (+1 likes y +1 karma al autor)
+       this.likes ++;
+       this.autor.sumarKarma(1);
     }
 
     public abstract double calcularPuntuacion();
 
     @Override
     public int compareTo(Publicacion otra) {
-        // TODO: Implementar (mayor a menor puntuacion; empate -> titulo A-Z)
+        if(this.calcularPuntuacion()>otra.calcularPuntuacion()){
+            return (int)(this.calcularPuntuacion()-otra.calcularPuntuacion());
+        }
         return 0;
     }
 
