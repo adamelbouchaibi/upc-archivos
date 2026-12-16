@@ -7,6 +7,6 @@
  *
  * @author adamelbouchaibi
  */
-public interface Reversible {
+public interface Revisable {
     public bolean 
 }
