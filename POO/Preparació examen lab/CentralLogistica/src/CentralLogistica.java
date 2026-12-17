@@ -49,7 +49,7 @@ public class CentralLogistica {
     
     public ArrayList<Envio> obtenerRankingPendientes(){
         Iterator <Envio> it = this.envios.values().iterator();
-        ArrayList<Envio> pendientes = new ArreyList<>();
+        ArrayList<Envio> pendientes = new ArrayList<>();
         
         Envio n;
         
