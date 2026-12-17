@@ -39,6 +39,17 @@ public abstract class ElementoFS implements Comparable<ElementoFS> {
     
     public abstract int getTamanyo();
     
+    @Override
+    public int compareTo(ElementoFS otro){
+        if( otro instanceof Carpeta){
+            return this.nombre.compareTo(((Carpeta) otro).nombre);
+        }
+        
+        if(this.getTamanyo()!=otro.getTamanyo() && otro instanceof archivo && this.){
+            return this.getTamanyo()-otro.getTamanyo();
+        }else return this.nombre.compareTo(otro.nombre);
+    }
+    
      
  
 }
